@@ -12,6 +12,7 @@ venv/
 # Generated outputs
 outputs/
 *.gif
+!docs/assets/demo.gif
 *.avi
 *.mp4
 
