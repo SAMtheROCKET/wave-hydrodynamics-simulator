@@ -591,3 +591,8 @@ reconstruction rather than embedding the scanned textbook figure. See
 [theory-map]: docs/assets/wave_theory_validity_map.svg
 [gui-preview]: docs/assets/gui_preview.png
 [demo-gif]: docs/assets/demo.gif
+
+## License
+
+This project is licensed under the MIT License. See the
+[`LICENSE`](LICENSE) file for details.
