@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive Airy-wave hydrodynamics demo">
+  <title>Wave Hydrodynamics Simulator V1.0</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Wave Hydrodynamics Simulator V1.0</h1>
+    <p>
+      Browser-hosted testing interface for the same first-order Airy-wave
+      foundation as the Python desktop application. All calculations run
+      locally in your browser; no data is uploaded.
+    </p>
+  </header>
+
+  <main class="dashboard">
+    <aside class="panel controls">
+      <h2>Wave inputs</h2>
+      <form id="wave-form">
+        <div class="field">
+          <label for="depth">Water depth, d (m)</label>
+          <input id="depth" type="number" value="12" step="any" required>
+        </div>
+        <div class="field">
+          <label for="height">Wave height, H (m)</label>
+          <input id="height" type="number" value="3" step="any" required>
+        </div>
+        <div class="field">
+          <label for="period">Wave period, T (s)</label>
+          <input id="period" type="number" value="6" step="any" required>
+        </div>
+        <div class="field">
+          <label for="gravity">Gravity, g (m/s²)</label>
+          <input id="gravity" type="number" value="9.81" step="any" required>
+        </div>
+        <div class="field">
+          <label for="density">Water density, ρ (kg/m³)</label>
+          <input id="density" type="number" value="1020" step="any" required>
+        </div>
+        <div class="button-row">
+          <button class="primary" type="submit">Calculate and Simulate</button>
+          <button class="secondary" id="pause-button" type="button">Pause</button>
+          <button class="secondary" id="resume-button" type="button">Resume</button>
+        </div>
+      </form>
+      <p class="status" id="status-text">
+        Enter a wave case and select Calculate and Simulate.
+      </p>
+    </aside>
+
+    <section class="workspace">
+      <div class="panel canvas-panel">
+        <canvas id="wave-canvas" aria-label="Wave and particle animation"></canvas>
+      </div>
+      <div class="regime-banner" id="regime-banner">
+        WATER-DEPTH REGIME WILL APPEAR HERE AFTER CALCULATION
+      </div>
+      <section class="panel details">
+        <h2>On-demand engineering details</h2>
+        <details>
+          <summary>Calculated results</summary>
+          <table>
+            <thead>
+              <tr><th>Quantity</th><th>Value</th><th>Unit</th></tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </details>
+        <details>
+          <summary>Wave-theory applicability map</summary>
+          <p class="note" id="theory-point">
+            Calculate a case to obtain the dimensionless map coordinates.
+          </p>
+          <!-- <img
+            class="theory-map"
+            src="./assets/wave_theory_validity_map.svg"
+            alt="Original vector reconstruction of wave-theory validity regions"
+          > -->
+          <object
+            id="theory-map-object"
+            class="theory-map"
+            type="image/svg+xml"
+            data="./assets/wave_theory_validity_map.svg"
+            aria-label="Original vector reconstruction of wave-theory validity regions"
+          >
+          </object>
+        </details>
+        <details>
+          <summary>Deep-water wave-base convention</summary>
+          <p class="note">
+            Airy-wave orbital motion decays strongly with depth but is not
+            mathematically zero at z = -L/2. For visualization, moving particle
+            rows are not drawn below the conventional L/2 wave base when the
+            physical seabed is deeper. The analytical solver itself remains
+            continuous throughout the water column.
+          </p>
+        </details>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    V1.0 uses first-order Airy / linear wave theory for all numerical results.
+  </footer>
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>

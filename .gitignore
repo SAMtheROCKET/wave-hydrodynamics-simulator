@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Generated outputs
+outputs/
+*.gif
+*.avi
+*.mp4
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

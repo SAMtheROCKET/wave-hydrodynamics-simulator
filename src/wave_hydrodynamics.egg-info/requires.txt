@@ -1,0 +1,8 @@
+matplotlib>=3.8
+numpy>=1.26
+scipy>=1.11
+
+[dev]
+mypy>=1.10
+pytest>=8.0
+ruff>=0.5

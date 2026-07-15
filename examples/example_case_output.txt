@@ -1,0 +1,30 @@
+========================================================================
+REGULAR WAVE HYDRODYNAMICS REPORT
+========================================================================
+Water depth                                  12.000000 m
+Wave height                                   3.000000 m
+Wave period                                   6.000000 s
+------------------------------------------------------------------------
+Water-depth regime                      INTERMEDIATE WATER
+Finite-depth wavelength                      50.733493 m
+Deep-water wavelength                        56.207160 m
+Relative depth, d/L                           0.236530 -
+Angular frequency                             1.047198 rad/s
+Wave number                                   0.123847 1/m
+Phase celerity                                8.455582 m/s
+Group celerity                                5.517568 m/s
+Group velocity factor, n                      0.652536 -
+Total mean wave energy density            11256.975000 J/m^2
+Wave energy flux                          62111.126206 W/m
+Shoaling coefficient                          0.921364 -
+Equivalent deep-water wave height             3.256041 m
+Equivalent deep-water energy flux         62111.126206 W/m
+------------------------------------------------------------------------
+Wave steepness, H/L                           0.059133 -
+Relative wave height, H/d                     0.250000 -
+Ursell number                                 4.468554 -
+Conservative breaking-screening height        6.502588 m
+Wave height / breaking-screening height       0.461355 -
+Status: FINITE-AMPLITUDE EFFECTS MAY MATTER
+Wave steepness is high for a purely first-order description.
+========================================================================
