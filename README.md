@@ -15,17 +15,11 @@ references.
 
 ![Working simulator demonstration][demo-gif]
 
-> **Before the first public V1.0 push:** the repository currently includes
-> intentional placeholder media at `docs/assets/gui_preview.png` and
-> `docs/assets/demo.gif`. Replace those two files with the final screenshot and
-> short working GIF while keeping the same filenames, and the README will update
-> automatically without any Markdown changes.
+## Live Browser Dashboard (Lite version)
 
-## Live Browser Dashboard
-
-V1.0 also includes a dependency-free static browser dashboard under `docs/` so
-that visitors can test the Airy-wave calculator and animation directly through
-GitHub Pages without installing Python.
+V1.0 also includes a dependency-free static browser dashboard (lite version)
+under `docs/` so that visitors can test the Airy-wave calculator and animation 
+directly through GitHub Pages without installing Python.
 
 After publishing the repository, enable GitHub Pages from:
 
@@ -41,7 +35,7 @@ Repository Settings
 The live site will then use a URL similar to:
 
 ```text
-https://<YOUR_GITHUB_USERNAME>.github.io/wave-hydrodynamics-simulator/
+https://samtherocket.github.io/wave-hydrodynamics-simulator/
 ```
 
 The browser dashboard uses a small JavaScript implementation of the same V1.0

@@ -36,7 +36,7 @@ Settings
 GitHub will publish the site at a URL similar to:
 
 ```text
-https://<YOUR_GITHUB_USERNAME>.github.io/wave-hydrodynamics-simulator/
+https://samtherocket.github.io/wave-hydrodynamics-simulator/
 ```
 
 The exact URL is shown in the repository's Pages settings after deployment.
