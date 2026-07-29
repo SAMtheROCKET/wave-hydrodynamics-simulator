@@ -24,17 +24,6 @@ V1.0 also includes a dependency-free static browser dashboard (lite version)
 under `docs/` so that visitors can test the Airy-wave calculator and animation 
 directly through GitHub Pages without installing Python.
 
-After publishing the repository, enable GitHub Pages from:
-
-```text
-Repository Settings
-→ Pages
-→ Build and deployment
-→ Deploy from a branch
-→ Branch: main
-→ Folder: /docs
-```
-
 ## Try It Online
 
 [Launch the Wave Hydrodynamics Simulator browser dashboard](https://samtherocket.github.io/wave-hydrodynamics-simulator/)
@@ -582,8 +571,6 @@ reconstruction rather than embedding the scanned textbook figure. See
 * Keep generated outputs and local virtual environments out of source control.
 * Update this README whenever installation steps, outputs, physics assumptions,
   or supported capabilities change.
-* Select and add an explicit open-source license before encouraging unrestricted
-  external reuse or contributions.
 
 [theory-map]: docs/assets/wave_theory_validity_map.svg
 [gui-preview]: docs/assets/gui_preview.png
