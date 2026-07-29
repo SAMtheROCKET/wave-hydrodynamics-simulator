@@ -9,6 +9,9 @@ modular, tested, object-oriented Python codebase with an integrated desktop GUI,
 engineering diagnostics, command-line execution, and traceable legacy source
 references.
 
+**Created and maintained by
+[Sambit Supriya Dash](https://github.com/SAMtheROCKET).**
+
 ## Application Preview
 
 ![Desktop GUI preview][gui-preview]
@@ -32,11 +35,11 @@ Repository Settings
 → Folder: /docs
 ```
 
-The live site will then use a URL similar to:
+## Try It Online
 
-```text
-https://samtherocket.github.io/wave-hydrodynamics-simulator/
-```
+[Launch the Wave Hydrodynamics Simulator browser dashboard](https://samtherocket.github.io/wave-hydrodynamics-simulator/)
+
+No installation is required for the browser-based lite version.
 
 The browser dashboard uses a small JavaScript implementation of the same V1.0
 Airy-wave equations. Numerical parity tests are included so the browser solver

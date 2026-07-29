@@ -199,10 +199,13 @@ def calculate_breaking_envelope_height(
         DEEP_WATER_BREAKING_STEEPNESS_FLOAT / (2.0 * math.pi)
     )
     blend_power_float = BREAKING_BLEND_POWER_FLOAT
-    return (
-        shallow_limit_float ** (-blend_power_float)
-        + deep_limit_float ** (-blend_power_float)
-    ) ** (-1.0 / blend_power_float)
+    return float(
+        (
+            shallow_limit_float ** (-blend_power_float)
+            + deep_limit_float ** (-blend_power_float)
+        )
+        ** (-1.0 / blend_power_float)
+    )
 
 
 def interpolate_digitized_boundary(
@@ -225,16 +228,22 @@ def interpolate_digitized_boundary(
         Values outside the data range use the nearest endpoint value.
     """
     x_values_ndarray = np.log10(
-        np.asarray([point_tuple[0] for point_tuple in boundary_points_tuple])
+        np.asarray(
+            [point_tuple[0] for point_tuple in boundary_points_tuple],
+            dtype=np.float64,
+        )
     )
     y_values_ndarray = np.log10(
-        np.asarray([point_tuple[1] for point_tuple in boundary_points_tuple])
+        np.asarray(
+            [point_tuple[1] for point_tuple in boundary_points_tuple],
+            dtype=np.float64,
+        )
     )
     log_x_float = math.log10(horizontal_coordinate_float)
     log_y_float = float(
         np.interp(log_x_float, x_values_ndarray, y_values_ndarray)
     )
-    return 10.0**log_y_float
+    return float(10.0**log_y_float)
 
 
 def calculate_theory_region_boundaries(

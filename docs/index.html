@@ -2,18 +2,137 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Interactive Airy-wave hydrodynamics demo">
-  <title>Wave Hydrodynamics Simulator V1.0</title>
-  <link rel="stylesheet" href="./styles.css">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <title>
+    Wave Hydrodynamics Simulator by Sambit Supriya Dash
+  </title>
+
+  <meta
+    name="description"
+    content="Open-source browser and Python wave hydrodynamics simulator by Sambit Supriya Dash for finite-depth Airy waves, particle kinematics, energy flux, shoaling, and engineering diagnostics."
+  >
+
+  <meta
+    name="author"
+    content="Sambit Supriya Dash"
+  >
+
+  <link
+    rel="canonical"
+    href="https://samtherocket.github.io/wave-hydrodynamics-simulator/"
+  >
+
+  <link
+    rel="stylesheet"
+    href="./styles.css"
+  >
+
+  <meta
+    property="og:title"
+    content="Wave Hydrodynamics Simulator"
+  >
+
+  <meta
+    property="og:description"
+    content="Interactive finite-depth Airy-wave simulation, particle motion, energy transport, shoaling, and engineering diagnostics."
+  >
+
+  <meta
+    property="og:type"
+    content="website"
+  >
+
+  <meta
+    property="og:site_name"
+    content="Wave Hydrodynamics Simulator"
+  >
+
+  <meta
+    property="og:url"
+    content="https://samtherocket.github.io/wave-hydrodynamics-simulator/"
+  >
+
+  <meta
+    property="og:image"
+    content="https://samtherocket.github.io/wave-hydrodynamics-simulator/assets/gui_preview.png"
+  >
+
+  <meta
+    property="og:image:alt"
+    content="Wave Hydrodynamics Simulator desktop application showing wave and water-particle motion."
+  >
+
+  <meta
+    name="twitter:card"
+    content="summary_large_image"
+  >
+
+  <meta
+    name="twitter:title"
+    content="Wave Hydrodynamics Simulator"
+  >
+
+  <meta
+    name="twitter:description"
+    content="Open-source finite-depth Airy-wave simulator by Sambit Supriya Dash."
+  >
+
+  <meta
+    name="twitter:image"
+    content="https://samtherocket.github.io/wave-hydrodynamics-simulator/assets/gui_preview.png"
+  >
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Wave Hydrodynamics Simulator",
+      "softwareVersion": "1.0.0",
+      "applicationCategory": "EngineeringApplication",
+      "operatingSystem": "Windows, Linux, macOS, Web",
+      "isAccessibleForFree": true,
+      "description": "An open-source Python and browser application for finite-depth Airy-wave calculations, particle kinematics, energy transport, shoaling, and engineering diagnostics.",
+      "url": "https://samtherocket.github.io/wave-hydrodynamics-simulator/",
+      "codeRepository": "https://github.com/SAMtheROCKET/wave-hydrodynamics-simulator",
+      "license": "https://opensource.org/license/mit/",
+      "author": {
+        "@type": "Person",
+        "name": "Sambit Supriya Dash",
+        "url": "https://github.com/SAMtheROCKET"
+      }
+    }
+  </script>
 </head>
 <body>
   <header class="site-header">
-    <h1>Wave Hydrodynamics Simulator V1.0</h1>
+    <h1>Wave Hydrodynamics Simulator</h1>
+
     <p>
       Browser-hosted testing interface for the same first-order Airy-wave
       foundation as the Python desktop application. All calculations run
       locally in your browser; no data is uploaded.
+    </p>
+
+    <p class="project-links">
+      Created and maintained by
+      <strong>Sambit Supriya Dash</strong>.
+      View the
+      <a
+        href="https://github.com/SAMtheROCKET/wave-hydrodynamics-simulator"
+      >
+        source code on GitHub
+      </a>
+      or review the
+      <a
+        href="https://github.com/SAMtheROCKET/wave-hydrodynamics-simulator/releases/tag/v1.0.0"
+      >
+        Version 1.0.0 release
+      </a>.
     </p>
   </header>
 
@@ -104,8 +223,25 @@
   </main>
 
   <footer>
-    V1.0 uses first-order Airy / linear wave theory for all numerical results.
+    <p>
+      Version 1.0.0 uses first-order Airy / linear wave theory for all
+      numerical results.
+    </p>
+
+    <p>
+      Created by
+      <a href="https://github.com/SAMtheROCKET">
+        Sambit Supriya Dash
+      </a>.
+      Released under the
+      <a
+        href="https://github.com/SAMtheROCKET/wave-hydrodynamics-simulator/blob/main/LICENSE"
+      >
+        MIT License
+      </a>.
+    </p>
   </footer>
+
   <script type="module" src="./app.mjs"></script>
 </body>
 </html>

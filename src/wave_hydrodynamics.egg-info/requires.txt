@@ -6,3 +6,4 @@ scipy>=1.11
 mypy>=1.10
 pytest>=8.0
 ruff>=0.5
+scipy-stubs>=1.11

@@ -1,3 +1,4 @@
+LICENSE
 README.md
 pyproject.toml
 src/wave_hydrodynamics/__init__.py
@@ -9,6 +10,7 @@ src/wave_hydrodynamics/hyperbolic.py
 src/wave_hydrodynamics/kinematics.py
 src/wave_hydrodynamics/models.py
 src/wave_hydrodynamics/properties.py
+src/wave_hydrodynamics/py.typed
 src/wave_hydrodynamics/reporting.py
 src/wave_hydrodynamics/theory_map.py
 src/wave_hydrodynamics/theory_map_plot.py

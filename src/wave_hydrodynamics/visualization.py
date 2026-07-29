@@ -10,6 +10,7 @@ from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
+from matplotlib.text import Text
 from numpy.typing import NDArray
 
 from wave_hydrodynamics.constants import DEFAULT_ORBIT_POINT_COUNT_INT
@@ -58,7 +59,7 @@ class WaveAnimator:
         self.axes_obj: Axes | None = None
         self.surface_line_obj: Line2D | None = None
         self.particle_line_obj: Line2D | None = None
-        self.title_text_obj = None
+        self.title_text_obj: Text | None = None
 
     def create_animation(self) -> FuncAnimation:
         """Create the Matplotlib animation object for one complete wave period.
@@ -77,6 +78,8 @@ class WaveAnimator:
             Keep a reference to the returned object until showing or saving it.
         """
         self._initialize_figure()
+        if self.figure_obj is None:
+            raise RuntimeError("Animation figure has not been initialized.")
         self._draw_static_orbits()
         frame_count_int = len(
             self.simulation_grid_obj.time_coordinates_ndarray
@@ -266,14 +269,10 @@ class WaveAnimator:
         Warnings:
             Animation artists must be initialized before this method is called.
         """
-        required_objects_tuple = (
-            self.surface_line_obj,
-            self.particle_line_obj,
-            self.title_text_obj,
-        )
-        if any(
-            required_object_obj is None
-            for required_object_obj in required_objects_tuple
+        if (
+            self.surface_line_obj is None
+            or self.particle_line_obj is None
+            or self.title_text_obj is None
         ):
             raise RuntimeError("Animation artists have not been initialized.")
         horizontal_coordinates_ndarray = (

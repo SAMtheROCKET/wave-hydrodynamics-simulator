@@ -794,7 +794,7 @@ class WaveSimulatorApp:
         if not self.is_drawer_visible_bool:
             self.drawer_frame_obj.grid()
             self.is_drawer_visible_bool = True
-        self.drawer_notebook_obj.select(tab_index_int)
+        self.drawer_notebook_obj.select(tab_index_int)  # type: ignore[no-untyped-call]
         self.status_variable_obj.set("Engineering details drawer opened.")
 
     def hide_drawer(self) -> None:
@@ -978,13 +978,10 @@ class WaveSimulatorApp:
         wave_input_obj = self.latest_wave_input_obj
         wave_properties_obj = self.latest_wave_properties_obj
         diagnostics_obj = self.latest_diagnostics_obj
-        if any(
-            state_obj is None
-            for state_obj in (
-                wave_input_obj,
-                wave_properties_obj,
-                diagnostics_obj,
-            )
+        if (
+            wave_input_obj is None
+            or wave_properties_obj is None
+            or diagnostics_obj is None
         ):
             raise RuntimeError(
                 "No complete calculated wave case is available."

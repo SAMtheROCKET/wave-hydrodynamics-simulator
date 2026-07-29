@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import cast
+
 import numpy as np
 from numpy.typing import NDArray
 
@@ -29,9 +31,10 @@ def calculate_cosh_over_sinh_transfer(
     second_term_ndarray = np.exp(
         -depth_argument_ndarray - full_depth_argument_float
     )
-    return (
-        first_term_ndarray + second_term_ndarray
-    ) / denominator_float
+    return cast(
+        NDArray[np.float64],
+        (first_term_ndarray + second_term_ndarray) / denominator_float,
+    )
 
 
 def calculate_sinh_over_sinh_transfer(
@@ -57,9 +60,10 @@ def calculate_sinh_over_sinh_transfer(
     second_term_ndarray = np.exp(
         -depth_argument_ndarray - full_depth_argument_float
     )
-    return (
-        first_term_ndarray - second_term_ndarray
-    ) / denominator_float
+    return cast(
+        NDArray[np.float64],
+        (first_term_ndarray - second_term_ndarray) / denominator_float,
+    )
 
 
 def calculate_cosh_over_cosh_transfer(
@@ -79,15 +83,16 @@ def calculate_cosh_over_cosh_transfer(
         The stable form assumes the supplied vertical coordinates lie in water.
     """
     denominator_float = 1.0 + np.exp(-2.0 * full_depth_argument_float)
-    first_term_ndarray = np.exp(
+    first_term_ndarray: NDArray[np.float64] = np.exp(
         depth_argument_ndarray - full_depth_argument_float
     )
-    second_term_ndarray = np.exp(
+    second_term_ndarray: NDArray[np.float64] = np.exp(
         -depth_argument_ndarray - full_depth_argument_float
     )
-    return (
-        first_term_ndarray + second_term_ndarray
-    ) / denominator_float
+    return cast(
+        NDArray[np.float64],
+        (first_term_ndarray + second_term_ndarray) / denominator_float,
+    )
 
 
 def calculate_stokes_depth_transfer(
@@ -107,12 +112,13 @@ def calculate_stokes_depth_transfer(
         This transfer belongs to a second-order mean-drift diagnostic.
     """
     denominator_float = -np.expm1(-2.0 * full_depth_argument_float)
-    first_term_ndarray = np.exp(
+    first_term_ndarray: NDArray[np.float64] = np.exp(
         2.0 * (depth_argument_ndarray - full_depth_argument_float)
     )
-    second_term_ndarray = np.exp(
+    second_term_ndarray: NDArray[np.float64] = np.exp(
         -2.0 * (depth_argument_ndarray + full_depth_argument_float)
     )
-    return (
-        first_term_ndarray + second_term_ndarray
-    ) / denominator_float**2
+    return cast(
+        NDArray[np.float64],
+        (first_term_ndarray + second_term_ndarray) / denominator_float**2,
+    )

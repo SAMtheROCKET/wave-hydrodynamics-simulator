@@ -56,8 +56,8 @@ class WavePlotPanel(ttk.Frame):
             facecolor=FIGURE_BACKGROUND_HEX,
         )
         self.axes_obj = self.figure_obj.add_subplot(111)
-        self.canvas_obj = FigureCanvasTkAgg(self.figure_obj, master=self)
-        self.canvas_obj.get_tk_widget().pack(fill=tk.BOTH, expand=True)
+        self.canvas_obj = FigureCanvasTkAgg(self.figure_obj, master=self)  # type: ignore[no-untyped-call]
+        self.canvas_obj.get_tk_widget().pack(fill=tk.BOTH, expand=True)  # type: ignore[no-untyped-call]
         self.wave_input_obj: WaveInput | None = None
         self.wave_properties_obj: WaveProperties | None = None
         self.simulation_grid_obj: SimulationGrid | None = None
@@ -107,7 +107,7 @@ class WavePlotPanel(ttk.Frame):
             transform=self.axes_obj.transAxes,
         )
         self.axes_obj.set_axis_off()
-        self.canvas_obj.draw_idle()
+        self.canvas_obj.draw_idle()  # type: ignore[no-untyped-call]
 
     def configure_wave_case(
         self,
@@ -425,7 +425,7 @@ class WavePlotPanel(ttk.Frame):
             color=TEXT_HEX,
             fontweight="bold",
         )
-        self.canvas_obj.draw_idle()
+        self.canvas_obj.draw_idle()  # type: ignore[no-untyped-call]
 
     def start_animation(self) -> None:
         """Start or resume timer-driven animation in the Tk event loop.

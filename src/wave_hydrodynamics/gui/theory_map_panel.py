@@ -43,8 +43,8 @@ class TheoryMapPanel(ttk.Frame):
             assessment_obj=None,
             figure_size_tuple=(5.2, 5.0),
         )
-        self.canvas_obj = FigureCanvasTkAgg(self.figure_obj, master=self)
-        self.canvas_obj.get_tk_widget().pack(fill=tk.BOTH, expand=True)
+        self.canvas_obj = FigureCanvasTkAgg(self.figure_obj, master=self)  # type: ignore[no-untyped-call]
+        self.canvas_obj.get_tk_widget().pack(fill=tk.BOTH, expand=True)  # type: ignore[no-untyped-call]
         self.summary_variable_obj = tk.StringVar(
             value=(
                 "Calculate a wave case to place it on the reconstructed "
@@ -130,7 +130,7 @@ class TheoryMapPanel(ttk.Frame):
             top=0.93,
             bottom=0.20,
         )
-        self.canvas_obj.draw_idle()
+        self.canvas_obj.draw_idle()  # type: ignore[no-untyped-call]
 
     def open_expanded_view(self) -> None:
         """Open a larger independent window containing the current vector map.

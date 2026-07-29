@@ -195,3 +195,19 @@ footer {
     height: 26rem;
   }
 }
+
+.project-links {
+  margin-top: 1rem;
+}
+
+.project-links a,
+footer a {
+  font-weight: 700;
+}
+
+.project-links a:hover,
+.project-links a:focus,
+footer a:hover,
+footer a:focus {
+  text-decoration: underline;
+}
