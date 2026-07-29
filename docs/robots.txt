@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://samtherocket.github.io/wave-hydrodynamics-simulator/sitemap.xml
