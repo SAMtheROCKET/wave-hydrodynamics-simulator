@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: >
+  If you use this software, please cite it using the metadata below.
+
+type: software
+title: "Wave Hydrodynamics Simulator"
+version: "1.0.0"
+date-released: "2026-07-15"
+
+authors:
+  - family-names: "Dash"
+    given-names: "Sambit Supriya"
+
+abstract: >
+  An interactive Python and browser application for finite-depth
+  Airy-wave calculations, phase-consistent underwater particle motion,
+  energy transport, shoaling, and engineering diagnostics.
+
+repository-code: "https://github.com/SAMtheROCKET/wave-hydrodynamics-simulator"
+
+url: "https://samtherocket.github.io/wave-hydrodynamics-simulator/"
+
+license: "MIT"
+
+keywords:
+  - ocean engineering
+  - coastal engineering
+  - wave hydrodynamics
+  - Airy wave theory
+  - linear wave theory
+  - water-particle kinematics
+  - scientific computing
+  - Python
+  
