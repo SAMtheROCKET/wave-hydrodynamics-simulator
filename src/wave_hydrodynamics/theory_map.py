@@ -9,6 +9,7 @@ import numpy as np
 from scipy.optimize import brentq
 
 from wave_hydrodynamics.models import WaveInput
+from wave_hydrodynamics.theories import get_wave_theory
 
 THEORY_MAP_X_MIN_FLOAT: float = 5.0e-4
 THEORY_MAP_X_MAX_FLOAT: float = 2.0e-1
@@ -20,7 +21,6 @@ URSELL_BOUNDARY_FLOAT: float = 26.0
 SHALLOW_BREAKING_RATIO_FLOAT: float = 0.78
 DEEP_WATER_BREAKING_STEEPNESS_FLOAT: float = 0.14
 BREAKING_BLEND_POWER_FLOAT: float = 4.0
-CURRENT_SOLVER_NAME_STR: str = "AIRY / LINEAR WAVE THEORY"
 
 LINEAR_STOKES_II_DIGITIZED_POINTS_TUPLE: tuple[
     tuple[float, float], ...
@@ -326,6 +326,7 @@ def classify_reference_theory_region(
 
 def assess_theory_map_position(
     wave_input_obj: WaveInput,
+    current_solver_name_str: str | None = None,
 ) -> TheoryMapAssessment:
     """Build a complete reconstructed-map assessment for one wave case.
 
@@ -334,13 +335,18 @@ def assess_theory_map_position(
 
     Args:
         wave_input_obj: Physical wave input values.
+        current_solver_name_str: Active solver display name, defaulting to
+            the registered wave theory's name.
 
     Returns:
         TheoryMapAssessment describing the current map position.
 
     Warnings:
-        V1.0 continues to solve all cases with Airy theory.
+        The mapped region does not automatically switch the active solver.
     """
+    solver_name_str = (
+        current_solver_name_str or get_wave_theory().theory_name_str
+    )
     coordinates_tuple = calculate_theory_map_coordinates(wave_input_obj)
     boundaries_tuple = calculate_theory_region_boundaries(coordinates_tuple[0])
     inside_chart_bool = (
@@ -362,6 +368,6 @@ def assess_theory_map_position(
             coordinates_tuple[1],
         ),
         is_inside_chart_bool=inside_chart_bool,
-        current_solver_str=CURRENT_SOLVER_NAME_STR,
+        current_solver_str=solver_name_str,
         stream_function_overlap_bool=stream_overlap_bool,
     )

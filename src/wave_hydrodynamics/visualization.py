@@ -11,19 +11,14 @@ from matplotlib.axes import Axes
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 from matplotlib.text import Text
-from numpy.typing import NDArray
 
-from wave_hydrodynamics.constants import DEFAULT_ORBIT_POINT_COUNT_INT
-from wave_hydrodynamics.kinematics import (
-    calculate_free_surface_elevation,
-    calculate_orbit_geometry,
-    calculate_particle_state,
-)
+from wave_hydrodynamics.field_utils import calculate_orbit_path
 from wave_hydrodynamics.models import (
     SimulationGrid,
     WaveInput,
     WaveProperties,
 )
+from wave_hydrodynamics.theories import WaveTheory, get_wave_theory
 
 
 class WaveAnimator:
@@ -34,6 +29,7 @@ class WaveAnimator:
         wave_input_obj: WaveInput,
         wave_properties_obj: WaveProperties,
         simulation_grid_obj: SimulationGrid,
+        wave_theory_obj: WaveTheory | None = None,
     ) -> None:
         """Initialize the animation with immutable physical and grid data.
 
@@ -44,6 +40,8 @@ class WaveAnimator:
             wave_input_obj: Physical regular-wave input case.
             wave_properties_obj: Calculated finite-depth wave properties.
             simulation_grid_obj: Spatial, temporal, and particle grid.
+            wave_theory_obj: Active wave theory, defaulting to the
+                registered Airy implementation.
 
         Returns:
             None.
@@ -55,6 +53,7 @@ class WaveAnimator:
         self.wave_input_obj = wave_input_obj
         self.wave_properties_obj = wave_properties_obj
         self.simulation_grid_obj = simulation_grid_obj
+        self.wave_theory_obj = wave_theory_obj or get_wave_theory()
         self.figure_obj: Figure | None = None
         self.axes_obj: Axes | None = None
         self.surface_line_obj: Line2D | None = None
@@ -174,46 +173,13 @@ class WaveAnimator:
         self.title_text_obj = self.axes_obj.set_title("")
         self.axes_obj.legend(loc="lower left")
 
-    def _draw_single_orbit(
-        self,
-        center_x_float: float,
-        center_z_float: float,
-        horizontal_axis_float: float,
-        vertical_axis_float: float,
-        phase_angles_ndarray: NDArray[np.float64],
-    ) -> None:
-        """Draw one analytical particle-orbit ellipse on the active axes.
-
-        Brief:
-            Converts orbit semi-axes and a phase grid into an ellipse polyline.
-        Args:
-            center_x_float: Mean horizontal particle coordinate in metres.
-            center_z_float: Mean vertical particle coordinate in metres.
-            horizontal_axis_float: Horizontal orbit semi-axis in metres.
-            vertical_axis_float: Vertical orbit semi-axis in metres.
-            phase_angles_ndarray: Orbit phase samples in radians.
-        Returns:
-            None.
-        Warnings:
-            The figure axes must already exist.
-        """
-        if self.axes_obj is None:
-            raise RuntimeError("Animation axes have not been initialized.")
-        orbit_x_ndarray = (
-            center_x_float
-            - horizontal_axis_float * np.sin(phase_angles_ndarray)
-        )
-        orbit_z_ndarray = (
-            center_z_float
-            + vertical_axis_float * np.cos(phase_angles_ndarray)
-        )
-        self.axes_obj.plot(orbit_x_ndarray, orbit_z_ndarray, linewidth=0.8)
-
     def _draw_static_orbits(self) -> None:
-        """Draw all mean particle-orbit ellipses using analytical semi-axes.
+        """Draw every reference particle's sampled one-period orbit path.
 
         Brief:
-            Calculates orbit geometry once and draws every reference particle.
+            Samples the active theory's particle state instead of assuming
+            closed-form Airy ellipse geometry, so it generalizes to any
+            future theory.
         Args:
             None.
         Returns:
@@ -225,37 +191,21 @@ class WaveAnimator:
             raise RuntimeError(
                 "Figure must be initialized before orbit drawing."
             )
-        phase_angles_ndarray = np.linspace(
-            0.0,
-            2.0 * np.pi,
-            DEFAULT_ORBIT_POINT_COUNT_INT,
-            dtype=np.float64,
-        )
         reference_x_ndarray = (
             self.simulation_grid_obj.particle_reference_x_ndarray
         )
         reference_z_ndarray = (
             self.simulation_grid_obj.particle_reference_z_ndarray
         )
-        orbit_geometry_obj = calculate_orbit_geometry(
-            reference_z_ndarray,
-            self.wave_input_obj,
-            self.wave_properties_obj,
-        )
         for index_tuple in np.ndindex(reference_x_ndarray.shape):
-            self._draw_single_orbit(
+            orbit_x_ndarray, orbit_z_ndarray = calculate_orbit_path(
+                self.wave_theory_obj,
                 float(reference_x_ndarray[index_tuple]),
                 float(reference_z_ndarray[index_tuple]),
-                float(
-                    orbit_geometry_obj
-                    .horizontal_semi_axis_ndarray[index_tuple]
-                ),
-                float(
-                    orbit_geometry_obj
-                    .vertical_semi_axis_ndarray[index_tuple]
-                ),
-                phase_angles_ndarray,
+                self.wave_input_obj,
+                self.wave_properties_obj,
             )
+            self.axes_obj.plot(orbit_x_ndarray, orbit_z_ndarray, linewidth=0.8)
 
     def _update_frame(self, time_float: float) -> tuple[Line2D, Line2D]:
         """Update free-surface and particle artists for one simulation time.
@@ -278,13 +228,15 @@ class WaveAnimator:
         horizontal_coordinates_ndarray = (
             self.simulation_grid_obj.horizontal_coordinates_ndarray
         )
-        surface_elevation_ndarray = calculate_free_surface_elevation(
-            horizontal_coordinates_ndarray,
-            time_float,
-            self.wave_input_obj,
-            self.wave_properties_obj,
+        surface_elevation_ndarray = (
+            self.wave_theory_obj.calculate_free_surface_elevation(
+                horizontal_coordinates_ndarray,
+                time_float,
+                self.wave_input_obj,
+                self.wave_properties_obj,
+            )
         )
-        particle_state_obj = calculate_particle_state(
+        particle_state_obj = self.wave_theory_obj.calculate_particle_state(
             self.simulation_grid_obj.particle_reference_x_ndarray,
             self.simulation_grid_obj.particle_reference_z_ndarray,
             time_float,

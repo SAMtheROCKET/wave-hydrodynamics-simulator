@@ -46,7 +46,16 @@ All Python source lines are limited to 79 characters.
 - `properties.py`: bulk wave properties, energy, and shoaling
 - `diagnostics.py`: theory and breaking screening
 - `kinematics.py`: surface, orbit, velocity, acceleration, pressure, drift
+  (frozen Airy implementation; theory-agnostic call sites go through
+  `theories/` instead of importing this module directly)
 - `grid.py`: simulation coordinates
+- `theories/base.py`: the `WaveTheory` contract every theory must satisfy
+- `theories/airy.py`: the frozen V1.0 Airy adapter (delegates only, no
+  duplicated physics)
+- `theories/registry.py`: theory lookup by name, used by every call site
+  instead of importing a specific theory implementation
+- `field_utils.py`: theory-generic visualization helpers (material
+  free-surface coordinates, sampled orbit paths) shared by the CLI and GUI
 - `visualization.py`: animation only
 - `reporting.py`: human-readable output only
 - `main.py`: thin application orchestration only

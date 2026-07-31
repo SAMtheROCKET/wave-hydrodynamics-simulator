@@ -12,8 +12,8 @@ from wave_hydrodynamics.constants import (
 from wave_hydrodynamics.diagnostics import calculate_theory_diagnostics
 from wave_hydrodynamics.grid import create_simulation_grid
 from wave_hydrodynamics.models import WaveInput, WaveProperties
-from wave_hydrodynamics.properties import calculate_wave_properties
 from wave_hydrodynamics.reporting import print_wave_report
+from wave_hydrodynamics.theories import WaveTheory, get_wave_theory
 from wave_hydrodynamics.visualization import WaveAnimator
 
 
@@ -86,6 +86,7 @@ def create_wave_input(
 def run_animation(
     wave_input_obj: WaveInput,
     wave_properties_obj: WaveProperties,
+    wave_theory_obj: WaveTheory,
     save_gif_path: Path | None,
     no_animation_bool: bool,
 ) -> None:
@@ -97,6 +98,7 @@ def run_animation(
     Args:
         wave_input_obj: Physical regular-wave input case.
         wave_properties_obj: Calculated finite-depth wave properties.
+        wave_theory_obj: Active wave theory used for the animation.
         save_gif_path: Optional destination path for a GIF animation.
         no_animation_bool: Whether to suppress the interactive display window.
 
@@ -114,6 +116,7 @@ def run_animation(
         wave_input_obj,
         wave_properties_obj,
         simulation_grid_obj,
+        wave_theory_obj,
     )
     animation_obj = wave_animator_obj.create_animation()
     if save_gif_path is not None:
@@ -141,7 +144,10 @@ def main() -> None:
     argument_parser_obj = build_argument_parser()
     arguments_namespace = argument_parser_obj.parse_args()
     wave_input_obj = create_wave_input(arguments_namespace)
-    wave_properties_obj = calculate_wave_properties(wave_input_obj)
+    wave_theory_obj = get_wave_theory()
+    wave_properties_obj = wave_theory_obj.calculate_wave_properties(
+        wave_input_obj
+    )
     theory_diagnostics_obj = calculate_theory_diagnostics(
         wave_input_obj,
         wave_properties_obj,
@@ -159,6 +165,7 @@ def main() -> None:
         run_animation(
             wave_input_obj,
             wave_properties_obj,
+            wave_theory_obj,
             arguments_namespace.save_gif,
             arguments_namespace.no_animation,
         )

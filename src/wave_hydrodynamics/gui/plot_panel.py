@@ -10,14 +10,13 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 from matplotlib.lines import Line2D
 
-from wave_hydrodynamics.constants import DEFAULT_ORBIT_POINT_COUNT_INT
-from wave_hydrodynamics.grid import create_simulation_grid
-from wave_hydrodynamics.kinematics import (
+from wave_hydrodynamics.field_utils import (
     calculate_material_free_surface_coordinates,
-    calculate_orbit_geometry,
-    calculate_particle_state,
+    calculate_orbit_path,
 )
+from wave_hydrodynamics.grid import create_simulation_grid
 from wave_hydrodynamics.models import SimulationGrid, WaveInput, WaveProperties
+from wave_hydrodynamics.theories import WaveTheory, get_wave_theory
 from wave_hydrodynamics.wave_base import calculate_wave_base_depth
 
 FIGURE_BACKGROUND_HEX: str = "#F6F8FB"
@@ -60,6 +59,7 @@ class WavePlotPanel(ttk.Frame):
         self.canvas_obj.get_tk_widget().pack(fill=tk.BOTH, expand=True)  # type: ignore[no-untyped-call]
         self.wave_input_obj: WaveInput | None = None
         self.wave_properties_obj: WaveProperties | None = None
+        self.wave_theory_obj: WaveTheory = get_wave_theory()
         self.simulation_grid_obj: SimulationGrid | None = None
         self.surface_line_obj: Line2D | None = None
         self.particle_line_obj: Line2D | None = None
@@ -113,6 +113,7 @@ class WavePlotPanel(ttk.Frame):
         self,
         wave_input_obj: WaveInput,
         wave_properties_obj: WaveProperties,
+        wave_theory_obj: WaveTheory | None = None,
     ) -> None:
         """Prepare and start a newly calculated physical wave case.
 
@@ -122,6 +123,8 @@ class WavePlotPanel(ttk.Frame):
         Args:
             wave_input_obj: Validated physical regular-wave inputs.
             wave_properties_obj: Calculated wave properties.
+            wave_theory_obj: Active wave theory, defaulting to the
+                registered Airy implementation.
 
         Returns:
             None.
@@ -132,6 +135,7 @@ class WavePlotPanel(ttk.Frame):
         self.stop_animation()
         self.wave_input_obj = wave_input_obj
         self.wave_properties_obj = wave_properties_obj
+        self.wave_theory_obj = wave_theory_obj or get_wave_theory()
         self.simulation_grid_obj = create_simulation_grid(
             wave_input_obj,
             wave_properties_obj,
@@ -256,10 +260,12 @@ class WavePlotPanel(ttk.Frame):
         )
 
     def _draw_static_orbits(self) -> None:
-        """Draw all analytical particle-orbit paths in one restrained color.
+        """Draw all sampled particle-orbit paths in one restrained color.
 
         Brief:
-            Shows depth decay without the random Matplotlib color cycle.
+            Samples the active theory's particle state instead of assuming
+            closed-form Airy ellipse geometry, so it generalizes to any
+            future theory.
 
         Args:
             None.
@@ -272,74 +278,24 @@ class WavePlotPanel(ttk.Frame):
         """
         wave_input_obj, wave_properties_obj = self._require_wave_case()
         simulation_grid_obj = self._require_simulation_grid()
-        phase_angles_ndarray = np.linspace(
-            0.0,
-            2.0 * np.pi,
-            DEFAULT_ORBIT_POINT_COUNT_INT,
-            dtype=np.float64,
-        )
-        orbit_geometry_obj = calculate_orbit_geometry(
-            simulation_grid_obj.particle_reference_z_ndarray,
-            wave_input_obj,
-            wave_properties_obj,
-        )
-        for index_tuple in np.ndindex(
-            simulation_grid_obj.particle_reference_x_ndarray.shape
-        ):
-            self._draw_single_orbit(
-                index_tuple,
-                phase_angles_ndarray,
-                orbit_geometry_obj.horizontal_semi_axis_ndarray,
-                orbit_geometry_obj.vertical_semi_axis_ndarray,
+        reference_x_ndarray = simulation_grid_obj.particle_reference_x_ndarray
+        reference_z_ndarray = simulation_grid_obj.particle_reference_z_ndarray
+        for index_tuple in np.ndindex(reference_x_ndarray.shape):
+            orbit_x_ndarray, orbit_z_ndarray = calculate_orbit_path(
+                self.wave_theory_obj,
+                float(reference_x_ndarray[index_tuple]),
+                float(reference_z_ndarray[index_tuple]),
+                wave_input_obj,
+                wave_properties_obj,
             )
-
-    def _draw_single_orbit(
-        self,
-        index_tuple: tuple[int, ...],
-        phase_angles_ndarray: np.ndarray,
-        horizontal_axes_ndarray: np.ndarray,
-        vertical_axes_ndarray: np.ndarray,
-    ) -> None:
-        """Draw one analytical orbit using the shared premium orbit style.
-
-        Brief:
-            Converts orbit semi-axes into a subtle trajectory polyline.
-
-        Args:
-            index_tuple: Array index of the current reference particle.
-            phase_angles_ndarray: Angular samples around one complete orbit.
-            horizontal_axes_ndarray: Horizontal semi-axis values.
-            vertical_axes_ndarray: Vertical semi-axis values.
-
-        Returns:
-            None.
-
-        Warnings:
-            Array shapes must match the configured particle grid.
-        """
-        simulation_grid_obj = self._require_simulation_grid()
-        center_x_float = float(
-            simulation_grid_obj.particle_reference_x_ndarray[index_tuple]
-        )
-        center_z_float = float(
-            simulation_grid_obj.particle_reference_z_ndarray[index_tuple]
-        )
-        orbit_x_ndarray = center_x_float - (
-            float(horizontal_axes_ndarray[index_tuple])
-            * np.sin(phase_angles_ndarray)
-        )
-        orbit_z_ndarray = center_z_float + (
-            float(vertical_axes_ndarray[index_tuple])
-            * np.cos(phase_angles_ndarray)
-        )
-        self.axes_obj.plot(
-            orbit_x_ndarray,
-            orbit_z_ndarray,
-            color=ORBIT_HEX,
-            linewidth=0.75,
-            alpha=0.58,
-            zorder=1,
-        )
+            self.axes_obj.plot(
+                orbit_x_ndarray,
+                orbit_z_ndarray,
+                color=ORBIT_HEX,
+                linewidth=0.75,
+                alpha=0.58,
+                zorder=1,
+            )
 
     def _create_dynamic_artists(self) -> None:
         """Create the material free surface and instantaneous particles.
@@ -402,13 +358,14 @@ class WavePlotPanel(ttk.Frame):
         )
         surface_coordinates_tuple = (
             calculate_material_free_surface_coordinates(
+                self.wave_theory_obj,
                 simulation_grid_obj.horizontal_coordinates_ndarray,
                 time_float,
                 wave_input_obj,
                 wave_properties_obj,
             )
         )
-        particle_state_obj = calculate_particle_state(
+        particle_state_obj = self.wave_theory_obj.calculate_particle_state(
             simulation_grid_obj.particle_reference_x_ndarray,
             simulation_grid_obj.particle_reference_z_ndarray,
             time_float,
@@ -421,7 +378,9 @@ class WavePlotPanel(ttk.Frame):
             particle_state_obj.vertical_position_ndarray.ravel(),
         )
         self.axes_obj.set_title(
-            f"Phase-consistent Airy-wave field  •  t = {time_float:.3f} s",
+            f"Phase-consistent wave field  •  "
+            f"{self.wave_theory_obj.theory_name_str}  •  "
+            f"t = {time_float:.3f} s",
             color=TEXT_HEX,
             fontweight="bold",
         )

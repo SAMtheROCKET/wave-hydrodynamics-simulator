@@ -500,6 +500,10 @@ The following capabilities are not yet implemented:
 
 Planned direction:
 
+* extensible internal solver architecture so future wave theories can be
+  registered and swapped in without rewriting call sites (implemented; V1.0
+  still solves every case with Airy theory - see
+  [`src/wave_hydrodynamics/theories/`](src/wave_hydrodynamics/theories/));
 * interactive probe placement;
 * time-history plots at selected points;
 * velocity, acceleration, and pressure contours;

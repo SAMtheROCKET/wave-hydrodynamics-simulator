@@ -23,7 +23,6 @@ from wave_hydrodynamics.models import (
     WaveInput,
     WaveProperties,
 )
-from wave_hydrodynamics.properties import calculate_wave_properties
 from wave_hydrodynamics.reporting import (
     build_celerity_report_lines,
     build_diagnostic_report_lines,
@@ -31,6 +30,7 @@ from wave_hydrodynamics.reporting import (
     build_energy_report_lines,
     build_input_report_lines,
 )
+from wave_hydrodynamics.theories import WaveTheory, get_wave_theory
 from wave_hydrodynamics.theory_map import assess_theory_map_position
 
 APP_BACKGROUND_HEX: str = "#EFF3F8"
@@ -60,6 +60,7 @@ class WaveSimulatorApp:
             The application requires a graphical desktop environment.
         """
         self.root_window = root_window
+        self.wave_theory_obj: WaveTheory = get_wave_theory()
         self.latest_wave_input_obj: WaveInput | None = None
         self.latest_wave_properties_obj: WaveProperties | None = None
         self.latest_diagnostics_obj: TheoryDiagnostics | None = None
@@ -661,7 +662,11 @@ class WaveSimulatorApp:
         """
         try:
             wave_input_obj = self._read_wave_input()
-            wave_properties_obj = calculate_wave_properties(wave_input_obj)
+            wave_properties_obj = (
+                self.wave_theory_obj.calculate_wave_properties(
+                    wave_input_obj
+                )
+            )
             diagnostics_obj = calculate_theory_diagnostics(
                 wave_input_obj,
                 wave_properties_obj,
@@ -683,6 +688,7 @@ class WaveSimulatorApp:
         self.plot_panel_obj.configure_wave_case(
             wave_input_obj,
             wave_properties_obj,
+            self.wave_theory_obj,
         )
         self.pause_button_obj.configure(text="Pause")
         self._update_regime_banner(wave_properties_obj)
@@ -749,7 +755,10 @@ class WaveSimulatorApp:
         )
         self._update_diagnostic_message(diagnostics_obj)
         self.theory_map_panel_obj.update_assessment(
-            assess_theory_map_position(wave_input_obj)
+            assess_theory_map_position(
+                wave_input_obj,
+                self.wave_theory_obj.theory_name_str,
+            )
         )
 
     def _update_regime_banner(
